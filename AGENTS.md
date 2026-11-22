@@ -1,24 +1,23 @@
 # AGENTS.md — Dimah Portfolio
 
 ## Project Overview
-Portfolio website for **D. Luthfi Aulia Rohman (S.Kom.)** — built with Next.js 15 + Tailwind CSS v4 + shadcn/ui.
+Portfolio website for **D. Luthfi Aulia Rohman (S.Kom.)** — built with Next.js 15 + Tailwind CSS v4.
 Target: **IT Support / Programmer / Systems Administration** position.
-Desain UI: Terinspirasi dari estetika teknis **Caveman Docs** (https://docs.caveman.so/) dan studio editor **Framer**.
-Halaman: Home (Caveman-style technical spec & directory index), Blog, Contact, Experiences/[id] (SSG), Admin CMS Studio (`/admin`, `/admin/editor`, `/admin/login`).
+Desain UI: **Paper sketchbook** terinspirasi dari estetika https://cityrt.com/en/ — palet kertas hangat, font tulis-tangan Pangolin, bingkai SVG gambar-tangan, tape masking, grain, hover springy. **Light-only** (dark mode sudah dibuang).
+Halaman: Home, Blog, Contact, Experiences/[id] (SSG), 404.
 
 ## Tech Stack
 | Layer | Teknologi |
 |-------|-----------|
 | Framework | Next.js 15.3.8 (App Router with Route Groups) |
 | Language | JavaScript (JSX) |
-| UI Library | shadcn/ui (New York style), lucide-react |
-| Styling | Tailwind CSS v4 + CSS variables |
-| Font | Inter (Apple SF Pro alternative) + Geist Mono (via next/font/google) |
-| Dark Mode | next-themes (Deep Titanium Slate palette `#0c0c0e`) |
+| UI | Komponen custom paper (`src/components/site/paper-*.jsx`) + lucide-react |
+| Styling | Tailwind CSS v4 + CSS variables (token palet CityRT di `globals.css`) |
+| Font | Inter (body) + Pangolin (display/hand, via next/font/google) |
+| Theme | Light-only — tidak ada theme switcher / next-themes |
 | Toast | sonner |
+| Motion | motion (motion.dev) untuk scroll-reveal + CSS keyframes (boil, marquee, spring) |
 | Backend & DB | Supabase PostgreSQL + Auth + Storage (Client & Server helpers ready) |
-| Image Pipeline | Client-side Canvas WebP converter & auto-resizer (`src/lib/imageCompress.js`) |
-| CSS Animation | tw-animate-css |
 | Linting | ESLint 9 + eslint-config-next |
 
 ## Project Structure
@@ -26,39 +25,37 @@ Halaman: Home (Caveman-style technical spec & directory index), Blog, Contact, E
 src/
 ├── app/
 │   ├── (site)/                       # Rute Publik (Portfolio)
-│   │   ├── layout.jsx                # Shell publik (Caveman sticky nav, theme switcher)
-│   │   ├── page.jsx                  # Beranda (Caveman technical spec & 4-section index)
-│   │   ├── blog/page.jsx             # Blog articles
-│   │   ├── contact/page.jsx          # Form kontak aktif & direct copy email
+│   │   ├── layout.jsx                # Shell publik (announcement bar, sticky header, footer)
+│   │   ├── page.jsx                  # Beranda (hero, keahlian, pengalaman, proyek, kontak)
+│   │   ├── blog/page.jsx             # Blog (placeholder card)
+│   │   ├── contact/page.jsx          # Form kontak + direct channels
 │   │   └── experiences/[id]/page.jsx # Detail pengalaman kerja (SSG pre-rendered)
-│   ├── (admin)/admin/                # Rute Admin CMS (Framer Studio UI)
-│   │   ├── layout.jsx                # Shell admin (Dark canvas full-width)
-│   │   ├── page.jsx                  # Workspace Hub (Module overview cards)
-│   │   ├── editor/page.jsx           # 3-Pane Visual Studio Editor (Left tree, Canvas, Right inspector)
-│   │   └── login/page.jsx            # Dark minimalist login screen
 │   ├── api/
 │   │   └── contact/route.js          # Contact API endpoint (POST)
-│   ├── globals.css                   # Tailwind v4 tokens & Inter/Geist font variables
-│   ├── layout.jsx                    # Root layout (Theme provider & toaster)
-│   ├── login/page.jsx                # Auto-redirect ke /admin/login
+│   ├── globals.css                   # Design tokens (palet paper, utility hand-drawn)
+│   ├── layout.jsx                    # Root layout (font Inter + Pangolin, toaster)
 │   └── not-found.jsx                 # 404 page
 ├── components/
-│   ├── admin/                        # Komponen CMS Studio
-│   │   └── ImageUploader.jsx         # Drag & drop WebP image compressor
-│   ├── ui/                           # shadcn/ui components
-│   ├── roleFilter.jsx                # Work experience & featured projects list
-│   ├── theme-provider.jsx            # next-themes wrapper
-│   └── theme-switcher.jsx            # Dark/light toggle
+│   ├── icons/                        # Ikon SVG (hardware, network, web, analysis)
+│   └── site/
+│       ├── paper-frame.jsx           # Bingkai SVG wobbly + hatch shadow (signature)
+│       ├── paper-doodles.jsx         # Doodle tangan + efek boil & HeroDoodles
+│       ├── paper-ui.jsx              # Btn / Tag / StatusDot
+│       ├── site-header.jsx           # Sticky nav (tanpa theme switcher)
+│       ├── site-footer.jsx           # CTA card + link columns
+│       ├── announcement-bar.jsx      # Bar atas putus-putus
+│       ├── preloader.jsx             # Preloader kertas (counter + fill)
+│       ├── services-stage.jsx        # Pinned horizontal card stage
+│       ├── journey-steps.jsx         # Auto-advance step accordion
+│       ├── highlight-slider.jsx      # Slider pencapaian
+│       ├── contact-form.jsx          # Form kontak (topic pills)
+│       ├── marquee.jsx               # Marquee util
+│       └── motion-provider.jsx       # Scroll-reveal IntersectionObserver
 ├── data/
 │   ├── home.js                       # 100% verified data dari PDF CV & Ijazah D. Luthfi Aulia Rohman
 │   └── social.js                     # Social & direct contact links (WA, Email, LinkedIn, GitHub)
-├── lib/
-│   ├── supabase/                     # Supabase client & server instances
-│   ├── storage.js                    # Unified Supabase Storage + Local upload & auto-cleanup
-│   ├── imageCompress.js              # Client-side WebP compression utility
-│   └── utils.js                      # cn() helper
-└── supabase/
-    └── schema.sql                    # Skema PostgreSQL lengkap + RLS policies
+└── lib/
+    └── utils.js                      # cn() helper
 ```
 
 ## Key Profile & Credentials (Verified from PDF)
@@ -82,4 +79,4 @@ npm run lint     # Run next lint
 ```
 
 ---
-*Last updated: 2026-10-01*
+*Last updated: 2026-11-22*

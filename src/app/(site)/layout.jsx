@@ -1,6 +1,9 @@
+"use client";
+
 import AnnouncementBar from "@/components/site/announcement-bar";
 import SiteHeader from "@/components/site/site-header";
 import SiteFooter from "@/components/site/site-footer";
+import MotionProvider from "@/components/site/motion-provider";
 import { profileData } from "@/data/home";
 
 export default function SiteLayout({ children }) {
@@ -10,11 +13,13 @@ export default function SiteLayout({ children }) {
     "/admin.pdf";
 
   return (
-    <div className="min-h-screen bg-bg text-foreground antialiased selection:bg-accent-1/20 dark:selection:bg-accent-1/30">
+    <div className="min-h-screen bg-paper-2 text-ink antialiased selection:bg-clay/25">
       <AnnouncementBar />
       <SiteHeader cvUrl={cvUrl} />
 
-      <main>{children}</main>
+      <MotionProvider>
+        <main>{children}</main>
+      </MotionProvider>
 
       <SiteFooter />
     </div>

@@ -1,63 +1,56 @@
 import Link from "next/link";
 import { experienceData, skillsData } from "@/data/home";
 import { socialLinks } from "@/data/social";
+import Btn, { Tag } from "@/components/site/paper-ui";
+import PaperFrame from "@/components/site/paper-frame";
 
 export default function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-line">
-      {/* Big CTA */}
+    <footer className="border-t border-dashed border-[rgb(42_35_32_/_30%)]">
+      {/* Big CTA — kartu kertas + tape */}
       <div className="container-x py-20 sm:py-28">
-        <div className="max-w-3xl">
-          <p className="eyebrow mb-5">Ayo ngobrol</p>
-          <h2 className="text-[clamp(1.9rem,4vw,3rem)] leading-[1.08]">
-            Punya posisi atau proyek yang cocok untuk saya?
-          </h2>
-          <p className="mt-5 max-w-lg text-sm leading-relaxed text-foreground/65">
-            Terbuka untuk peluang IT Support, System Administration, dan
-            pengembangan web. Ceritakan kebutuhanmu — saya biasanya membalas
-            dalam 1–2 hari kerja.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Link
-              href="/contact"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand px-5 py-3 text-[13px] font-semibold text-white transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_40px_-8px_rgb(91_123_251/0.9)]"
-            >
-              <span>Diskusikan peluangnya</span>
-              <span
-                aria-hidden="true"
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              >
-                →
-              </span>
-            </Link>
-            <Link
-              href="/#proyek"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-line px-5 py-3 text-[13px] font-semibold text-foreground transition-colors hover:border-foreground/50 hover:bg-foreground/5"
-            >
-              Lihat proyek saya
-            </Link>
+        <div className="relative isolate mx-auto max-w-3xl">
+          <PaperFrame variant={0} fill="var(--paper)" />
+          <span aria-hidden="true" className="tape tape-clay" />
+
+          <div className="px-7 py-10 sm:px-11 sm:py-12">
+            <p className="eyebrow mb-5">Ayo ngobrol</p>
+            <h2 className="squiggle inline-block text-[clamp(1.7rem,3.6vw,2.7rem)] leading-[1.15]">
+              Punya posisi atau proyek yang cocok untuk saya?
+            </h2>
+            <p className="mt-6 max-w-lg font-sans text-sm leading-relaxed text-ink2">
+              Terbuka untuk peluang IT Support, System Administration, dan
+              pengembangan web. Ceritakan kebutuhanmu — saya biasanya membalas
+              dalam 1–2 hari kerja.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Btn href="/contact" variant="primary">
+                Diskusikan peluangnya →
+              </Btn>
+              <Btn href="/#proyek" variant="ghost">
+                Lihat proyek saya
+              </Btn>
+            </div>
           </div>
         </div>
       </div>
 
       {/* Link columns */}
-      <div className="container-x border-t border-line py-12">
+      <div className="container-x border-t border-dashed border-[rgb(42_35_32_/_30%)] py-12">
         <nav
           aria-label="Footer"
           className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-4"
         >
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-              Pengalaman
-            </p>
+            <p className="eyebrow">Pengalaman</p>
             <ul className="mt-4 space-y-2.5">
               {experienceData.map((exp) => (
                 <li key={exp.id}>
                   <Link
                     href={`/experiences/${exp.id}`}
-                    className="text-xs text-foreground/70 transition-colors hover:text-foreground"
+                    className="springy inline-block font-sans text-xs font-medium text-ink2 hover:-translate-y-0.5 hover:text-clay-d"
                   >
                     {exp.institution}
                   </Link>
@@ -67,15 +60,13 @@ export default function SiteFooter() {
           </div>
 
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-              Keahlian
-            </p>
+            <p className="eyebrow">Keahlian</p>
             <ul className="mt-4 space-y-2.5">
               {skillsData.map((cat) => (
                 <li key={cat.category}>
                   <Link
                     href="/#keahlian"
-                    className="text-xs text-foreground/70 transition-colors hover:text-foreground"
+                    className="springy inline-block font-sans text-xs font-medium text-ink2 hover:-translate-y-0.5 hover:text-clay-d"
                   >
                     {cat.category}
                   </Link>
@@ -85,21 +76,23 @@ export default function SiteFooter() {
           </div>
 
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-              Jelajahi
-            </p>
+            <p className="eyebrow">Jelajahi</p>
             <ul className="mt-4 space-y-2.5">
               {[
                 { href: "/", label: "Overview" },
                 { href: "/blog", label: "Blog" },
                 { href: "/contact", label: "Kontak" },
-                { href: "/it-supp.pdf", label: "CV (PDF)", download: "CV-D-Luthfi-Aulia-Rohman.pdf" },
+                {
+                  href: "/it-supp.pdf",
+                  label: "CV (PDF)",
+                  download: "CV-D-Luthfi-Aulia-Rohman.pdf",
+                },
               ].map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     download={item.download}
-                    className="text-xs text-foreground/70 transition-colors hover:text-foreground"
+                    className="springy inline-block font-sans text-xs font-medium text-ink2 hover:-translate-y-0.5 hover:text-clay-d"
                   >
                     {item.label}
                   </Link>
@@ -109,9 +102,7 @@ export default function SiteFooter() {
           </div>
 
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-              Kontak langsung
-            </p>
+            <p className="eyebrow">Kontak langsung</p>
             <ul className="mt-4 space-y-2.5">
               {socialLinks.map((item) => (
                 <li key={item.label}>
@@ -119,7 +110,7 @@ export default function SiteFooter() {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2 text-xs text-foreground/70 transition-colors hover:text-foreground"
+                    className="group inline-flex items-center gap-2 font-sans text-xs font-medium text-ink2 transition-colors hover:text-clay-d"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -131,7 +122,7 @@ export default function SiteFooter() {
                       strokeWidth="2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      className="shrink-0 text-muted-foreground group-hover:text-accent-2 transition-colors"
+                      className="shrink-0 text-mute transition-colors group-hover:text-clay"
                       aria-hidden="true"
                     >
                       {item.icon}
@@ -146,12 +137,12 @@ export default function SiteFooter() {
       </div>
 
       {/* Bottom bar */}
-      <div className="container-x border-t border-line py-5">
-        <div className="flex flex-col items-start justify-between gap-3 font-mono text-[10px] uppercase tracking-widest text-muted-foreground sm:flex-row sm:items-center">
-          <span>
-            © {year} dimah luthfi — IT Support &amp; Programmer
+      <div className="container-x border-t border-dashed border-[rgb(42_35_32_/_30%)] py-5">
+        <div className="flex flex-col items-start justify-between gap-3 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-mute sm:flex-row sm:items-center">
+          <span>© {year} dimah luthfi — IT Support &amp; Programmer</span>
+          <span className="inline-flex items-center gap-2">
+            <Tag tone="mute">Jatinom, Klaten, Jawa Tengah</Tag>
           </span>
-          <span>Jatinom, Klaten, Jawa Tengah</span>
         </div>
       </div>
     </footer>

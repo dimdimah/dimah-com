@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { experienceData } from "@/data/home";
+import PaperFrame from "@/components/site/paper-frame";
+import Btn, { Tag } from "@/components/site/paper-ui";
 
 export async function generateStaticParams() {
   return experienceData.map((exp) => ({
@@ -32,35 +34,33 @@ const Page = async ({ params }) => {
       {/* Back button */}
       <Link
         href="/"
-        className="group inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground mb-8 transition-colors"
+        className="group springy mb-8 inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-mute transition-colors hover:text-clay-d"
       >
-        <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
+        <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
         <span>Kembali ke Beranda</span>
       </Link>
 
-      <span className="inline-flex items-center rounded-full border border-line bg-card px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-accent-4">
-        {exp.type}
-      </span>
-      <h1 className="mt-4 text-[clamp(1.6rem,3vw,2.4rem)] font-semibold leading-tight tracking-tight text-foreground">
+      <Tag tone="clay">{exp.type}</Tag>
+      <h1 className="mt-4 font-hand text-[clamp(1.7rem,3vw,2.5rem)] font-bold leading-tight text-ink">
         {exp.institution}
       </h1>
-      <div className="mt-3 flex flex-row flex-wrap items-center gap-x-3 gap-y-1 text-xs text-foreground/65">
-        <span>{exp.position}</span>
-        <span className="w-1 h-1 rounded-full bg-line" />
-        <span className="font-mono text-muted-foreground">{exp.duration}</span>
+      <div className="mt-3 flex flex-row flex-wrap items-center gap-x-3 gap-y-1 font-sans text-xs text-ink2">
+        <span className="font-semibold">{exp.position}</span>
+        <span className="h-1 w-1 rotate-12 rounded-full bg-[rgb(42_35_32_/_40%)]" />
+        <span className="num text-mute">{exp.duration}</span>
       </div>
 
       {/* Responsibilities */}
       {exp.responsibilities && (
-        <div className="mt-10 border-t border-line pt-6">
+        <div className="mt-10 border-t border-dashed border-[rgb(42_35_32_/_30%)] pt-6">
           <p className="eyebrow mb-4">Responsibilities &amp; Scope</p>
           <ul className="space-y-2.5">
             {exp.responsibilities.map((item, i) => (
               <li
                 key={i}
-                className="flex items-start gap-3 text-xs text-foreground/75 leading-relaxed"
+                className="flex items-start gap-3 font-sans text-xs leading-relaxed text-ink2"
               >
-                <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent-1 shrink-0" />
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-clay" />
                 <span>{item}</span>
               </li>
             ))}
@@ -70,16 +70,13 @@ const Page = async ({ params }) => {
 
       {/* Tools & Tech */}
       {exp.tools && (
-        <div className="mt-10 border-t border-line pt-6">
+        <div className="mt-10 border-t border-dashed border-[rgb(42_35_32_/_30%)] pt-6">
           <p className="eyebrow mb-4">Tools &amp; Technologies</p>
           <div className="flex flex-row flex-wrap gap-1.5">
             {exp.tools.map((tool, i) => (
-              <span
-                key={i}
-                className="px-2.5 py-1 text-xs rounded-md border border-line bg-card text-foreground/75"
-              >
+              <Tag key={i} tone="ink">
                 {tool}
-              </span>
+              </Tag>
             ))}
           </div>
         </div>
@@ -87,15 +84,15 @@ const Page = async ({ params }) => {
 
       {/* Achievements */}
       {exp.achievements && (
-        <div className="mt-10 border-t border-line pt-6">
+        <div className="mt-10 border-t border-dashed border-[rgb(42_35_32_/_30%)] pt-6">
           <p className="eyebrow mb-4">Key Achievements</p>
           <ul className="space-y-2.5">
             {exp.achievements.map((item, i) => (
               <li
                 key={i}
-                className="flex items-start gap-3 text-xs text-foreground/75 leading-relaxed"
+                className="flex items-start gap-3 font-sans text-xs leading-relaxed text-ink2"
               >
-                <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent-4 shrink-0" />
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#4f7f34]" />
                 <span>{item}</span>
               </li>
             ))}
@@ -104,25 +101,21 @@ const Page = async ({ params }) => {
       )}
 
       {/* CTA */}
-      <div className="mt-12 rounded-xl border border-line bg-card p-7">
-        <p className="text-sm font-semibold text-foreground">
-          Butuh peran seperti ini di timmu?
-        </p>
-        <p className="mt-1.5 text-xs text-foreground/65">
-          Saya terbuka untuk peluang IT Support, Sysadmin, dan pengembangan web.
-        </p>
-        <Link
-          href="/contact"
-          className="group mt-5 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-3 text-[13px] font-semibold text-white transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_40px_-8px_rgb(91_123_251/0.9)]"
-        >
-          <span>Diskusikan peluangnya</span>
-          <span
-            aria-hidden="true"
-            className="transition-transform duration-300 group-hover:translate-x-1"
-          >
-            →
-          </span>
-        </Link>
+      <div className="relative isolate mt-12 p-7">
+        <PaperFrame variant={0} fill="var(--paper)" />
+        <span aria-hidden="true" className="tape tape-clay" />
+        <div className="relative">
+          <p className="font-hand text-lg font-bold text-ink">
+            Butuh peran seperti ini di timmu?
+          </p>
+          <p className="mt-1.5 font-sans text-xs leading-relaxed text-ink2">
+            Saya terbuka untuk peluang IT Support, Sysadmin, dan pengembangan
+            web.
+          </p>
+          <Btn href="/contact" variant="primary" className="mt-5">
+            Diskusikan peluangnya →
+          </Btn>
+        </div>
       </div>
     </article>
   );

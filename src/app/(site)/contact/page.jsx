@@ -2,6 +2,8 @@ import Link from "next/link";
 import ContactForm from "@/components/site/contact-form";
 import { socialLinks } from "@/data/social";
 import { profileData } from "@/data/home";
+import PaperFrame from "@/components/site/paper-frame";
+import { StatusDot, Tag } from "@/components/site/paper-ui";
 
 export const metadata = {
   title: "Kontak — D. Luthfi Aulia Rohman",
@@ -15,29 +17,29 @@ export default function ContactPage() {
       <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
         <div>
           <p className="eyebrow mb-4">Ayo ngobrol</p>
-          <h1 className="text-[clamp(1.9rem,4vw,3rem)] leading-[1.08]">
+          <h1 className="text-[clamp(1.9rem,4vw,3rem)] leading-[1.15]">
             Siap beralih dari perencanaan ke eksekusi?
           </h1>
-          <p className="mt-5 max-w-md text-sm leading-relaxed text-foreground/65">
+          <p className="mt-5 max-w-md font-sans text-sm leading-relaxed text-ink2">
             Ceritakan kebutuhan timmu — saya akan membalas dengan jujur soal
             apa yang bisa saya kerjakan dan kapan bisa mulai. Biasanya dibalas
             dalam 1–2 hari kerja.
           </p>
 
-          <div className="mt-8 flex items-center gap-3 font-mono text-xs text-muted-foreground">
-            <span className="inline-block size-1.5 animate-pulse rounded-full bg-accent-4" />
+          <div className="mt-8 flex items-center gap-3 font-sans text-xs font-semibold text-mute">
+            <StatusDot />
             Tersedia untuk peluang baru
           </div>
 
           {/* Direct channels */}
-          <ul className="mt-10 flex flex-col gap-2.5">
+          <ul className="mt-10 flex flex-col gap-3">
             {socialLinks.map((item) => (
               <li key={item.label}>
                 <Link
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-3 rounded-full border border-line bg-card px-5 py-3.5 font-mono text-sm text-foreground/80 transition-colors hover:border-accent-1/50 hover:text-foreground"
+                  className="springy group hand-border-soft flex items-center gap-3 bg-paper px-5 py-3.5 font-sans text-sm font-medium text-ink2 transition-colors hover:bg-[#fffdf8] hover:text-clay-d"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -49,7 +51,7 @@ export default function ContactPage() {
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="shrink-0 text-muted-foreground group-hover:text-accent-2 transition-colors"
+                    className="shrink-0 text-mute transition-colors group-hover:text-clay"
                     aria-hidden="true"
                   >
                     {item.icon}
@@ -57,7 +59,7 @@ export default function ContactPage() {
                   <span className="truncate">{item.username}</span>
                   <span
                     aria-hidden="true"
-                    className="ml-auto text-foreground/30 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-foreground/70"
+                    className="ml-auto text-ink/30 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-clay-d"
                   >
                     →
                   </span>
@@ -66,13 +68,17 @@ export default function ContactPage() {
             ))}
           </ul>
 
-          <p className="mt-8 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-            {profileData.location}
+          <p className="mt-8">
+            <Tag tone="mute">{profileData.location}</Tag>
           </p>
         </div>
 
-        <div className="rounded-xl border border-line bg-card p-7 sm:p-10">
-          <ContactForm compact />
+        <div className="relative isolate p-7 sm:p-10">
+          <PaperFrame variant={2} fill="var(--paper)" />
+          <span aria-hidden="true" className="tape tape-l" />
+          <div className="relative">
+            <ContactForm compact />
+          </div>
         </div>
       </div>
     </section>

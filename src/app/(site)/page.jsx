@@ -6,12 +6,14 @@ import {
   skillsData,
 } from "@/data/home";
 import Preloader from "@/components/site/preloader";
-import ParticleSphere from "@/components/site/particle-sphere";
+import { HeroDoodles } from "@/components/site/paper-doodles";
 import ServicesStage from "@/components/site/services-stage";
 import Marquee from "@/components/site/marquee";
 import JourneySteps from "@/components/site/journey-steps";
 import HighlightSlider from "@/components/site/highlight-slider";
 import ContactForm from "@/components/site/contact-form";
+import PaperFrame from "@/components/site/paper-frame";
+import Btn, { Tag, StatusDot } from "@/components/site/paper-ui";
 
 export const metadata = {
   title: "D. Luthfi Aulia Rohman — IT Support & Programmer",
@@ -77,14 +79,15 @@ export default function HomePage() {
 
       {/* ============ HERO ============ */}
       <div className="relative -mt-[117px]">
-        {/* Sticky background: glows + particle sphere */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+        {/* Backdrop kertas: tint hangat + doodle bergambar tangan */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0"
+        >
           <div className="sticky top-0 h-[100dvh] overflow-hidden">
-            <div className="absolute -left-[25%] -top-[35%] h-[80vh] w-[80vw] -rotate-12 animate-drift bg-[radial-gradient(ellipse_at_center,rgba(91,123,251,0.32),transparent_65%)]" />
-            <div className="absolute left-1/2 top-1/2 size-[min(80vmin,720px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(118,98,244,0.5),rgba(91,123,251,0.16)_45%,transparent_70%)]" />
-            <div className="absolute inset-0">
-              <ParticleSphere />
-            </div>
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_38%,rgb(250_249_245_/_95%),rgb(243_237_224_/_0)_62%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_12%_78%,rgb(227_218_204_/_70%),transparent_55%),radial-gradient(ellipse_at_88%_22%,rgb(244_214_200_/_55%),transparent_55%)]" />
+            <HeroDoodles />
           </div>
         </div>
 
@@ -93,17 +96,17 @@ export default function HomePage() {
             {/* Watermark */}
             <p
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 select-none whitespace-nowrap text-center font-display text-[17vw] font-semibold leading-none tracking-tighter text-foreground/[0.045]"
+              className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 select-none whitespace-nowrap text-center font-hand text-[17vw] font-bold leading-none tracking-tight text-ink/[0.06]"
             >
               DIMAH
             </p>
 
             {/* Centered entrance */}
             <div className="animate-rise container-x relative flex flex-1 flex-col items-center justify-center py-14 text-center lg:absolute lg:inset-0 lg:py-0">
-              <p className="eyebrow mb-6 rounded-full border border-line bg-black/65 px-4 py-1.5 !text-white/90 backdrop-blur-md dark:bg-black/45">
+              <p className="eyebrow hand-border-soft mb-7 bg-manilla/70 px-4 py-1.5 text-ink2">
                 IT Support · Programmer
               </p>
-              <h1 className="text-display text-legible max-w-5xl text-foreground">
+              <h1 className="text-display max-w-5xl text-ink">
                 {profileData.name}
               </h1>
             </div>
@@ -111,40 +114,28 @@ export default function HomePage() {
             {/* Bottom row: lead + CTAs + stats */}
             <div className="container-x relative grid items-end gap-8 pb-10 lg:absolute lg:inset-x-0 lg:bottom-0 lg:grid-cols-[1fr_auto]">
               <div className="max-w-sm">
-                <p className="text-legible text-sm leading-relaxed text-foreground/85">
+                <p className="text-legible font-sans text-sm leading-relaxed text-ink2">
                   Lulusan S1 Informatika (IPK 3,69 Cumlaude) dengan pengalaman
                   magang IT di rumah sakit — troubleshooting hardware &amp;
-                  jaringan, plus pengembangan web dengan Next.js.
+                  jaringan, serta pengembangan web dengan Next.js.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <Link
-                    href="/contact"
-                    className="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-[13px] font-semibold tracking-wide text-black transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-white/90 active:translate-y-0"
-                  >
-                    <span>Hubungi Saya</span>
-                    <span
-                      aria-hidden="true"
-                      className="transition-transform duration-300 group-hover:translate-x-1"
-                    >
-                      →
-                    </span>
-                  </Link>
-                  <Link
-                    href="#proyek"
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-line px-5 py-3 text-[13px] font-semibold tracking-wide text-foreground transition-colors hover:border-foreground/50 hover:bg-foreground/5"
-                  >
+                  <Btn href="/contact" variant="primary">
+                    Hubungi Saya →
+                  </Btn>
+                  <Btn href="#proyek" variant="ghost">
                     Lihat Portofolio
-                  </Link>
+                  </Btn>
                 </div>
               </div>
 
-              <dl className="flex gap-8 sm:gap-10">
+              <dl className="flex gap-8 sm:gap-12">
                 {heroStats.map((stat) => (
                   <div key={stat.label}>
-                    <dd className="font-display text-2xl font-semibold tabular-nums sm:text-3xl">
+                    <dd className="font-hand text-3xl font-bold leading-none tabular-nums text-clay-d sm:text-4xl">
                       {stat.value}
                     </dd>
-                    <dt className="mt-1 max-w-[14ch] font-mono text-[10px] uppercase leading-snug tracking-wider text-foreground/60">
+                    <dt className="mt-2 max-w-[14ch] font-sans text-[10px] font-semibold uppercase leading-snug tracking-[0.1em] text-mute">
                       {stat.label}
                     </dt>
                   </div>
@@ -165,7 +156,7 @@ export default function HomePage() {
       />
 
       {/* ============ TECH MARQUEE ============ */}
-      <section className="py-16 sm:py-20" aria-label="Teknologi">
+      <section data-reveal className="py-16 sm:py-20" aria-label="Teknologi">
         <p className="eyebrow mb-8 text-center">
           Teknologi yang saya gunakan
         </p>
@@ -173,7 +164,7 @@ export default function HomePage() {
           {TECH_STACK.map((tech) => (
             <span
               key={tech}
-              className="flex h-16 w-44 shrink-0 items-center justify-center px-6 font-display text-sm font-semibold uppercase tracking-wide text-foreground/60 transition-colors duration-300 hover:text-foreground sm:w-52"
+              className="flex h-16 w-44 shrink-0 items-center justify-center px-6 font-hand text-base font-bold uppercase tracking-wide text-ink/45 transition-colors duration-300 hover:text-clay-d sm:w-52"
             >
               {tech}
             </span>
@@ -182,17 +173,21 @@ export default function HomePage() {
       </section>
 
       {/* ============ TENTANG ============ */}
-      <section className="container-x grid gap-12 py-20 sm:py-28 lg:grid-cols-[220px_1fr] lg:gap-20">
+      <section data-reveal className="container-x grid gap-12 py-20 sm:py-28 lg:grid-cols-[220px_1fr] lg:gap-20">
         <p className="eyebrow lg:pt-2">Tentang saya</p>
         <div className="min-w-0">
-          <p className="max-w-3xl text-[clamp(1.25rem,2.4vw,2rem)] font-medium leading-[1.35] tracking-tight text-foreground">
+          <p className="max-w-3xl text-[clamp(1.25rem,2.4vw,2rem)] font-medium leading-[1.4] tracking-tight text-ink">
             S1 Informatika{" "}
-            <span className="text-accent-4">Cumlaude</span> yang terbiasa
-            menangani masalah IT lapangan sekaligus{" "}
-            <span className="text-accent-1">menulis kode</span> untuk produk
-            digital.
+            <span className="squiggle inline-block font-semibold text-[#4f7f34]">
+              Cumlaude
+            </span>{" "}
+            yang terbiasa menangani masalah IT lapangan sekaligus{" "}
+            <span className="squiggle inline-block font-semibold text-clay-d">
+              menulis kode
+            </span>{" "}
+            untuk produk digital.
           </p>
-          <p className="mt-6 max-w-2xl text-sm leading-relaxed text-foreground/70">
+          <p className="mt-6 max-w-2xl font-sans text-sm leading-relaxed text-ink2">
             {profileData.description}
           </p>
 
@@ -205,11 +200,14 @@ export default function HomePage() {
               { dt: "IPK", dd: profileData.ipk },
               { dt: "Domisili", dd: profileData.location },
             ].map((f) => (
-              <div key={f.dt} className="border-t border-line pt-4">
-                <dt className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                  {f.dt}
-                </dt>
-                <dd className="mt-2 text-sm text-foreground/85">{f.dd}</dd>
+              <div
+                key={f.dt}
+                className="border-t border-dashed border-[rgb(42_35_32_/_35%)] pt-4"
+              >
+                <dt className="eyebrow">{f.dt}</dt>
+                <dd className="mt-2 font-sans text-sm font-medium text-ink2">
+                  {f.dd}
+                </dd>
               </div>
             ))}
           </dl>
@@ -226,62 +224,44 @@ export default function HomePage() {
       />
 
       {/* ============ PROYEK ============ */}
-      <section id="proyek" className="container-x scroll-mt-28 py-20 sm:py-28">
+      <section data-reveal id="proyek" className="container-x scroll-mt-28 py-20 sm:py-28">
         <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
           <p className="eyebrow mb-4">Proyek</p>
-          <h2 className="text-[clamp(1.8rem,3.6vw,2.8rem)] leading-[1.08]">
+          <h2 className="text-[clamp(1.8rem,3.6vw,2.8rem)] leading-[1.15]">
             Beberapa proyek yang sudah saya bangun.
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-foreground/65">
+          <p className="mt-4 font-sans text-sm leading-relaxed text-ink2">
             Implementasi sistem nyata — dari portal rumah sakit sampai
             pengelolaan stok berbasis QR Code.
           </p>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2">
+        <div className="grid gap-8 sm:grid-cols-2 sm:gap-10">
           {projectDatas.map((project, i) => (
             <article
               key={project.id}
-              className="group relative isolate flex min-h-[280px] flex-col overflow-hidden rounded-xl border border-line bg-card p-7 transition-[transform,border-color] duration-500 hover:-translate-y-1 hover:border-foreground/25 sm:p-9"
+              className="group springy relative isolate flex min-h-[280px] flex-col p-7 sm:p-9"
             >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -inset-6 -z-10 blur-xl transition-transform duration-700 group-hover:scale-110"
-                style={{
-                  backgroundImage:
-                    "radial-gradient(60% 55% at 0% 70%, rgb(150 170 120 / .4), transparent 70%), radial-gradient(55% 55% at 45% 105%, rgb(190 120 200 / .45), transparent 70%), radial-gradient(45% 60% at 100% 95%, rgb(187 231 181 / .4), transparent 70%), radial-gradient(40% 50% at 100% 40%, rgb(91 123 251 / .4), transparent 70%)",
-                  opacity: "var(--card-blob-opacity)",
-                }}
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,var(--card)_22%,var(--card-fade)_50%,transparent_78%)]"
-              />
+              <PaperFrame variant={i % 3} fill="var(--paper)" />
 
               <div className="flex items-start justify-between gap-4">
-                <span className="font-mono text-xs text-muted-foreground">
+                <span className="num text-sm text-mute">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                  {project.pub_year}
-                </span>
+                <span className="eyebrow">{project.pub_year}</span>
               </div>
 
               <div className="mt-auto pt-10">
-                <span className="inline-flex items-center gap-2 rounded-full border border-line bg-background/60 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-accent-4 backdrop-blur">
-                  {project.tags?.[0]}
-                </span>
-                <h3 className="mt-4 text-xl font-semibold leading-snug">
-                  {project.nameProject}
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed text-foreground/65">
+                <Tag tone="clay">{project.tags?.[0]}</Tag>
+                <h3 className="mt-4 text-xl leading-snug">{project.nameProject}</h3>
+                <p className="mt-2 font-sans text-xs leading-relaxed text-ink2">
                   {project.tagline}
                 </p>
                 <div className="mt-4 flex flex-wrap gap-1.5">
                   {(project.techstack || []).slice(0, 5).map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md border border-line px-2 py-0.5 font-mono text-[10px] text-foreground/60"
+                      className="torn-sm border border-[rgb(42_35_32_/_28%)] bg-paper-2 px-2 py-0.5 font-sans text-[10px] font-medium text-ink2"
                     >
                       {tech}
                     </span>
@@ -296,12 +276,12 @@ export default function HomePage() {
       {/* ============ TYPOGRAPHIC BAND ============ */}
       <section className="overflow-hidden py-16 sm:py-24" aria-hidden="true">
         <Marquee duration={30}>
-          <span className="flex items-center gap-8 pr-8 font-display text-[clamp(3rem,10vw,9rem)] font-semibold uppercase leading-[1.05] tracking-tight">
-            dimah luthfi <span className="text-accent-1">✳</span>
+          <span className="flex items-center gap-8 pr-8 font-hand text-[clamp(3rem,10vw,9rem)] font-bold uppercase leading-[1.1] tracking-tight">
+            dimah luthfi <span className="text-clay">✳</span>
             <span className="text-transparent [-webkit-text-stroke:1.5px_currentColor]">
               IT Support &amp; Programmer
             </span>
-            <span className="text-accent-4">✣</span>
+            <span className="text-[#4f7f34]">✣</span>
           </span>
         </Marquee>
       </section>
@@ -310,46 +290,32 @@ export default function HomePage() {
       <HighlightSlider items={highlights} />
 
       {/* ============ CTA CARD ============ */}
-      <section className="container-x py-12">
-        <div className="relative isolate grid overflow-hidden rounded-xl border border-line lg:grid-cols-[1.3fr_1fr]">
-          <div className="bg-card p-8 sm:p-12">
+      <section data-reveal className="container-x py-12">
+        <div className="relative isolate grid gap-0 lg:grid-cols-[1.3fr_1fr]">
+          <PaperFrame variant={1} fill="var(--paper)" />
+          <span aria-hidden="true" className="tape tape-l" />
+
+          <div className="p-8 sm:p-12">
             <p className="eyebrow mb-5">Kontak</p>
-            <h2 className="text-[clamp(1.5rem,2.6vw,2.1rem)] leading-[1.1]">
+            <h2 className="text-[clamp(1.5rem,2.6vw,2.1rem)] leading-[1.2]">
               Cocok dengan posisi atau proyekmu? Mari bicarakan detailnya.
             </h2>
-            <p className="mt-5 max-w-lg text-sm text-foreground/60">
+            <p className="mt-5 max-w-lg font-sans text-sm text-ink2">
               Saya terbuka untuk peluang IT Support, System Administration, dan
               pengembangan web — full-time, kontrak, atau proyek.
             </p>
             <div className="mt-9">
-              <Link
-                href="/contact"
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand px-5 py-3 text-[13px] font-semibold text-white shadow-[0_8px_30px_-8px_rgb(118_98_244/0.7)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_40px_-8px_rgb(91_123_251/0.9)]"
-              >
-                <span>Mulai percakapan</span>
-                <span
-                  aria-hidden="true"
-                  className="transition-transform duration-300 group-hover:translate-x-1"
-                >
-                  →
-                </span>
-              </Link>
+              <Btn href="/contact" variant="primary">
+                Mulai percakapan →
+              </Btn>
             </div>
           </div>
 
-          <div className="relative flex flex-col justify-center gap-4 overflow-hidden bg-[#07061a] p-8 sm:p-12">
-            <div
-              aria-hidden="true"
-              className="absolute -right-24 -top-24 size-80 rounded-full bg-accent-1/40 blur-[90px]"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute -bottom-24 left-0 size-72 rounded-full bg-accent-2/30 blur-[90px]"
-            />
+          <div className="relative flex flex-col justify-center gap-3 border-t border-dashed border-[rgb(42_35_32_/_30%)] bg-manilla/55 p-8 sm:p-12 lg:border-l lg:border-t-0">
             {contactFacts.map((fact) => (
               <p
                 key={fact}
-                className="relative flex items-center gap-3 rounded-full border border-white/15 bg-black/40 px-5 py-3.5 font-mono text-xs text-white backdrop-blur sm:text-sm"
+                className="relative flex items-start gap-3 font-sans text-sm font-medium leading-snug text-ink"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -358,10 +324,10 @@ export default function HomePage() {
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2"
+                  strokeWidth="2.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="size-4 shrink-0 text-accent-2"
+                  className="mt-0.5 size-4 shrink-0 text-[#4f7f34]"
                   aria-hidden="true"
                 >
                   <path d="M20 6 9 17l-5-5" />
@@ -374,20 +340,28 @@ export default function HomePage() {
       </section>
 
       {/* ============ FORM KONTAK ============ */}
-      <section id="kontak" className="container-x scroll-mt-28 py-20 sm:py-28">
+      <section data-reveal id="kontak" className="container-x scroll-mt-28 py-20 sm:py-28">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
           <div>
             <p className="eyebrow mb-4">Ayo ngobrol</p>
-            <h2 className="text-[clamp(1.8rem,3.6vw,2.8rem)] leading-[1.08]">
+            <h2 className="text-[clamp(1.8rem,3.6vw,2.8rem)] leading-[1.15]">
               Siap beralih dari perencanaan ke eksekusi?
             </h2>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-foreground/65">
+            <p className="mt-4 max-w-md font-sans text-sm leading-relaxed text-ink2">
               Ceritakan kebutuhan timmu — saya akan membalas dengan jujur soal
               apa yang bisa saya kerjakan dan kapan bisa mulai.
             </p>
-            <div className="mt-8 flex items-center gap-3 font-mono text-xs text-muted-foreground">
-              <span className="inline-block size-1.5 animate-pulse rounded-full bg-accent-4" />
+            <div className="mt-8 flex items-center gap-3 font-sans text-xs font-semibold text-mute">
+              <StatusDot />
               Tersedia untuk peluang baru
+            </div>
+            <div className="mt-8 hidden lg:block">
+              <Link
+                href="/contact"
+                className="springy squiggle-ink inline-block font-hand text-lg font-bold text-clay-d hover:text-clay"
+              >
+                atau buka halaman kontak penuh →
+              </Link>
             </div>
           </div>
           <ContactForm />

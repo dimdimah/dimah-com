@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import PaperFrame from "@/components/site/paper-frame";
 
 /**
- * Testimonial-slider structure (easternboss) repurposed for verified
- * career highlights — no invented quotes, only facts from data/home.js.
+ * Slider pencapaian — struktur testimonial, isinya fakta terverifikasi
+ * dari data/home.js (tanpa kutipan karangan).
+ * Skin: kartu kertas + bingkai gambar-tangan.
  */
 export default function HighlightSlider({ items }) {
   const [index, setIndex] = useState(0);
@@ -18,36 +20,39 @@ export default function HighlightSlider({ items }) {
     <section className="container-x py-20 sm:py-28">
       <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
         <p className="eyebrow mb-4">Sorotan</p>
-        <h2 className="text-[clamp(1.8rem,3.6vw,2.8rem)] leading-[1.08]">
+        <h2 className="text-[clamp(1.8rem,3.6vw,2.8rem)] leading-[1.15]">
           Pencapaian yang bisa saya pertanggungjawabkan
         </h2>
       </div>
 
       <figure
         aria-live="polite"
-        className="mx-auto flex max-w-3xl flex-col items-center text-center"
+        className="relative isolate mx-auto flex max-w-3xl flex-col items-center px-7 py-12 text-center sm:px-12 sm:py-14"
       >
+        <PaperFrame variant={0} fill="var(--paper)" />
+        <span aria-hidden="true" className="tape tape-clay" />
+
         <span
           aria-hidden="true"
-          className="font-display text-6xl leading-none text-accent-1"
+          className="relative font-hand text-7xl leading-none text-clay"
         >
           “
         </span>
         <blockquote
           key={index}
-          className="mt-2 text-lg leading-relaxed text-foreground/85 motion-safe:animate-[step-in_0.6s_ease-out]"
+          className="relative mt-1 max-w-2xl font-sans text-lg leading-relaxed text-ink motion-safe:animate-[step-in_0.6s_ease-out]"
         >
           {item.quote}
         </blockquote>
-        <figcaption className="mt-6 flex items-center gap-3">
-          <span className="grid size-10 place-items-center rounded-full bg-brand font-display text-sm font-semibold text-white">
+        <figcaption className="relative mt-7 flex items-center gap-3">
+          <span className="blob grid size-12 place-items-center border-2 border-ink bg-clay-l font-hand text-base font-bold text-clay-d">
             {item.initials}
           </span>
           <span className="text-left">
-            <span className="block text-sm font-semibold text-foreground">
+            <span className="block font-hand text-base font-bold text-ink">
               {item.author}
             </span>
-            <span className="block font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+            <span className="block font-sans text-[10px] font-semibold uppercase tracking-[0.1em] text-mute">
               {item.role}
             </span>
           </span>
@@ -59,7 +64,7 @@ export default function HighlightSlider({ items }) {
           type="button"
           onClick={prev}
           aria-label="Sorotan sebelumnya"
-          className="grid size-9 place-items-center rounded-full border border-line text-foreground/70 transition-colors hover:border-foreground/40 hover:text-foreground"
+          className="springy hand-border-soft grid size-10 place-items-center bg-paper font-hand text-lg font-bold text-ink2 hover:bg-[#fffdf8] hover:text-clay-d"
         >
           ←
         </button>
@@ -70,8 +75,8 @@ export default function HighlightSlider({ items }) {
               type="button"
               onClick={() => setIndex(i)}
               aria-label={`${it.author}, ${i + 1} / ${items.length}`}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
-                i === index ? "w-6 bg-accent-1" : "w-1.5 bg-line"
+              className={`h-2 rounded-full border border-[rgb(42_35_32_/_45%)] transition-all duration-300 ${
+                i === index ? "w-7 bg-clay" : "w-2 bg-paper-2 hover:bg-clay-l"
               }`}
             />
           ))}
@@ -80,7 +85,7 @@ export default function HighlightSlider({ items }) {
           type="button"
           onClick={next}
           aria-label="Sorotan berikutnya"
-          className="grid size-9 place-items-center rounded-full border border-line text-foreground/70 transition-colors hover:border-foreground/40 hover:text-foreground"
+          className="springy hand-border-soft grid size-10 place-items-center bg-paper font-hand text-lg font-bold text-ink2 hover:bg-[#fffdf8] hover:text-clay-d"
         >
           →
         </button>

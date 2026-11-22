@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import ThemeSwitcher from "@/components/theme-switcher";
+import Btn from "@/components/site/paper-ui";
 
 const NAV_ITEMS = [
   { href: "/#keahlian", label: "Keahlian" },
@@ -31,70 +31,63 @@ export default function SiteHeader({ cvUrl }) {
         <div
           className={`mx-auto flex items-center justify-between gap-6 transition-all duration-500 ${
             scrolled
-              ? "h-14 max-w-6xl rounded-lg border border-line bg-bg/75 px-4 backdrop-blur-xl sm:px-5"
+              ? "hand-border-soft h-16 max-w-6xl bg-paper px-4 shadow-[3px_4px_0_rgb(42_35_32_/_10%)] sm:px-5"
               : "h-20 max-w-[1400px] border border-transparent bg-transparent px-[clamp(16px,4vw,40px)]"
           }`}
         >
           <Link
             href="/"
-            className="inline-flex shrink-0 items-center gap-2.5 text-sm font-semibold tracking-tight text-foreground hover:opacity-80 transition-opacity"
+            className="springy inline-flex shrink-0 items-center gap-2.5 font-hand text-lg font-bold text-ink hover:text-clay-d"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-accent-4 inline-block animate-pulse" />
+            <span
+              aria-hidden="true"
+              className="inline-block size-2.5 rounded-full bg-clay ring-2 ring-[rgb(42_35_32_/_55%)]"
+            />
             <span>dimah luthfi</span>
           </Link>
 
           <nav
             aria-label="Main"
-            className="hidden items-center gap-0.5 whitespace-nowrap lg:flex"
+            className="hidden items-center gap-1 whitespace-nowrap lg:flex"
           >
             {NAV_ITEMS.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-full px-3.5 py-2 text-sm text-foreground/80 transition-colors hover:text-foreground"
+                className="springy rounded-torn px-3.5 py-2 font-sans text-sm font-semibold text-ink2 transition-colors hover:bg-clay-l/60 hover:text-clay-d"
               >
                 {item.label}
               </Link>
             ))}
-            <span className="mx-2 hidden h-4 w-px bg-line sm:block" />
-            <ThemeSwitcher />
+            <span className="mx-2 hidden h-5 w-px rotate-2 bg-[rgb(42_35_32_/_25%)] sm:block" />
             <Link
               href={cvUrl}
               download="CV-D-Luthfi-Aulia-Rohman.pdf"
-              className="ml-1.5 rounded-full px-3.5 py-2 text-sm text-foreground/80 transition-colors hover:text-foreground"
+              className="springy rounded-torn px-3.5 py-2 font-sans text-sm font-semibold text-ink2 transition-colors hover:bg-clay-l/60 hover:text-clay-d"
             >
               CV
             </Link>
-            <Link
-              href="/contact"
-              className="group ml-2 inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2 text-[13px] font-semibold text-white transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_36px_-10px_rgb(118_98_244/0.7)]"
-            >
-              <span>Kontak Saya</span>
-              <span
-                aria-hidden="true"
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              >
-                →
-              </span>
-            </Link>
+            <Btn href="/contact" variant="primary" className="ml-2 px-5 py-2.5 pb-2 text-[15px]">
+              Kontak Saya
+            </Btn>
           </nav>
 
           {/* Compact mobile actions */}
-          <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden">
-            <ThemeSwitcher />
+          <div className="flex items-center gap-2 lg:hidden">
             <Link
               href={cvUrl}
               download="CV-D-Luthfi-Aulia-Rohman.pdf"
-              className="rounded-full border border-line px-3 py-2 text-[12px] font-medium text-foreground/80 transition-colors hover:border-foreground/40 hover:text-foreground"
+              className="springy hand-border-soft bg-paper px-3 py-2 font-sans text-[12px] font-semibold text-ink2 hover:bg-[#fffdf8]"
             >
               CV
             </Link>
-            <Link
+            <Btn
               href="/contact"
-              className="rounded-full bg-brand px-3.5 py-2 text-[12px] font-semibold text-white"
+              variant="primary"
+              className="px-4 py-2.5 pb-2 text-[15px]"
             >
               Kontak
-            </Link>
+            </Btn>
           </div>
         </div>
       </div>

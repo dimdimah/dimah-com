@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
+import Btn from "@/components/site/paper-ui";
 
 const TOPICS = [
   "IT Support / Sysadmin",
@@ -53,24 +54,22 @@ export default function ContactForm({ compact = false }) {
   };
 
   const inputCls =
-    "w-full rounded-lg border border-line bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground outline-none transition-colors focus:border-accent-1/60";
+    "w-full hand-border-soft bg-[#fffdf8] px-4 py-3 font-sans text-sm text-ink placeholder:text-mute outline-none transition-all focus:border-clay focus:bg-paper focus:shadow-[0_0_0_3px_rgb(217_119_87_/_25%)]";
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-5">
       <fieldset>
-        <legend className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-          Apa yang ingin kamu kerjakan?
-        </legend>
+        <legend className="eyebrow">Apa yang ingin kamu kerjakan?</legend>
         <div className="mt-3 flex flex-wrap gap-2">
           {TOPICS.map((t) => (
             <button
               key={t}
               type="button"
               onClick={() => setTopic(t)}
-              className={`rounded-full border px-4 py-2 text-xs font-medium transition-colors ${
+              className={`springy torn-sm border px-4 py-2 font-sans text-xs font-semibold transition-colors ${
                 topic === t
-                  ? "border-transparent bg-brand text-white"
-                  : "border-line text-foreground/70 hover:border-foreground/40"
+                  ? "border-ink bg-clay text-[#fff7ee] shadow-[2px_3px_0_rgb(42_35_32_/_25%)]"
+                  : "border-[rgb(42_35_32_/_32%)] bg-paper text-ink2 hover:bg-[#fffdf8] hover:text-clay-d"
               }`}
             >
               {t}
@@ -81,9 +80,7 @@ export default function ContactForm({ compact = false }) {
 
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="flex flex-col gap-2">
-          <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-            Nama kamu
-          </span>
+          <span className="eyebrow">Nama kamu</span>
           <input
             type="text"
             name="name"
@@ -95,9 +92,7 @@ export default function ContactForm({ compact = false }) {
           />
         </label>
         <label className="flex flex-col gap-2">
-          <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-            Alamat email kamu
-          </span>
+          <span className="eyebrow">Alamat email kamu</span>
           <input
             type="email"
             name="email"
@@ -111,9 +106,7 @@ export default function ContactForm({ compact = false }) {
       </div>
 
       <label className="flex flex-col gap-2">
-        <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-          Detail proyek
-        </span>
+        <span className="eyebrow">Detail proyek</span>
         <textarea
           name="message"
           value={formData.message}
@@ -126,22 +119,15 @@ export default function ContactForm({ compact = false }) {
       </label>
 
       <div className="flex flex-wrap items-center gap-4">
-        <button
+        <Btn
           type="submit"
+          variant="primary"
           disabled={loading}
-          className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand px-5 py-3 text-[13px] font-semibold text-white transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_40px_-8px_rgb(91_123_251/0.9)] disabled:opacity-50"
+          className="disabled:opacity-55"
         >
-          <span>{loading ? "Mengirim…" : "Kirim pesan"}</span>
-          <span
-            aria-hidden="true"
-            className="transition-transform duration-300 group-hover:translate-x-1"
-          >
-            →
-          </span>
-        </button>
-        <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-          Biasanya dibalas dalam 1–2 hari kerja.
-        </span>
+          {loading ? "Mengirim…" : "Kirim pesan"} →
+        </Btn>
+        <span className="eyebrow">Biasanya dibalas dalam 1–2 hari kerja.</span>
       </div>
     </form>
   );

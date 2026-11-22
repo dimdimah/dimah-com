@@ -1,13 +1,28 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+/* ==========================================================================
+   Design system — "paper sketchbook" (parity dengan cityrt.com)
+   --------------------------------------------------------------------------
+   Palet kertas hangat + display face tulis-tangan (Pangolin) + frame gambar
+   tangan (SVG wobbly) + tape + grain. LIGHT-ONLY: dark mode dibuang.
+   ========================================================================== */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Muka UI = Inter. Display/head = Pangolin (tulis tangan).
+     --font-mono sengaja diset ke Inter juga: label & angka di design system
+     ini memakai Inter tabular, bukan monospace. */
+  --font-sans: var(--font-inter), "Segoe UI", system-ui, -apple-system,
+    "Helvetica Neue", sans-serif;
+  --font-mono: var(--font-inter), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-pangolin), "Segoe Print", "Bradley Hand",
+    "Comic Sans MS", cursive;
+  --font-hand: var(--font-pangolin), "Segoe Print", "Bradley Hand",
+    "Comic Sans MS", cursive;
+
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -38,7 +53,7 @@
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
 
-  /* Semantic design tokens (easternboss-inspired skin) */
+  /* Semantic tokens */
   --color-bg: var(--background);
   --color-fg: var(--foreground);
   --color-line: var(--line);
@@ -46,15 +61,33 @@
   --color-accent-2: var(--accent-2);
   --color-accent-4: var(--accent-4);
 
-  /* Display typography */
-  --font-display: var(--font-geist-sans, var(--font-inter), system-ui, sans-serif);
-  --text-display: clamp(2.2rem, 4.8vw, 3.9rem);
-  --text-display--line-height: 1.05;
-  --text-display--letter-spacing: -0.03em;
-  --text-statement: clamp(1.2rem, 1.9vw, 1.65rem);
-  --text-statement--line-height: 1.25;
+  /* Paper palette (cityrt) */
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper2);
+  --color-oat: var(--oat);
+  --color-manilla: var(--manilla);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink2);
+  --color-mute: var(--mute);
+  --color-clay: var(--clay);
+  --color-clay-dark: var(--clay-d);
+  --color-clay-light: var(--clay-l);
+  --color-kraft: var(--kraft);
+  --color-olive: var(--olive);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-sky: var(--sky);
+  --color-gold: var(--gold);
 
-  /* Motion (easternboss parity) */
+  /* Display typography */
+  --text-display: clamp(2.4rem, 5.6vw, 4.6rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.01em;
+  --text-statement: clamp(1.2rem, 1.9vw, 1.65rem);
+  --text-statement--line-height: 1.3;
+
+  /* Motion — spring "melompat" khas cityrt */
+  --spring: cubic-bezier(0.3, 1.55, 0.5, 1);
   --animate-rise: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
   --animate-drift: drift 18s ease-in-out infinite;
@@ -62,123 +95,125 @@
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  /* Radius tidak simetris — tepi kertas sobek */
+  --radius-torn: 14px 22px 12px 24px / 22px 12px 24px 14px;
+  --radius-torn-sm: 9px 14px 8px 15px / 14px 8px 15px 9px;
 }
 
 :root {
   --radius: 0.625rem;
-  --background: #fafafa;
-  --foreground: #111111;
-  --line: rgb(0 0 0 / 12%);
+  --spring: cubic-bezier(0.3, 1.55, 0.5, 1);
 
-  /* Theme-aware surface treatments.
-     Nilai dark-mode (gelap/putih) disimpan di blok .dark — di light mode
-     vignette memakai putih (fade) supaya kartu putih tidak ada abu-abu smear. */
-  --card-fade: rgb(255 255 255 / 0.85);
-  --card-hover-glow: rgb(0 0 0 / 0.07);
-  --card-blob-opacity: 0.55;
-  --legible-shadow: none;
-  /* Warna ujung gradient untuk surface (tombol). Terpisah dari --accent-4
-     karena accent-4 dipakai sebagai warna TEKS, yang di dark mode bernilai
-     mint pucat (#bbe7b5) — putih di atasnya hanya kontras 1.4:1. */
-  --brand-3: #1f7a4d;
-  --accent-1: #5b45d6;
-  --accent-2: #3f55c9;
-  --accent-4: #1f7a4d;
-  --card: #ffffff;
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: var(--accent-1);
-  --primary-foreground: #ffffff;
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: #666666;
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: var(--line);
-  --input: var(--line);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
+  /* ---- Paper palette (cityrt.com) ---- */
+  --paper: #faf9f5; /* kertas terang — isi kartu */
+  --paper2: #f3ede0; /* kertas krem — latar halaman */
+  --oat: #e3dacc;
+  --manilla: #ebdbbc;
+  --ink: #2a2320; /* tinta cokelat gelap */
+  --ink2: #4a403a;
+  --mute: #85796d;
+  --clay: #d97757; /* aksen utama (terracotta) */
+  --clay-d: #b35a3c;
+  --clay-l: #f4d6c8;
+  --kraft: #d4a27f;
+  --olive: #788c5d;
+  --good: #4f7f34;
+  --bad: #b5443a;
+  --sky: #6a9bcc;
+  --gold: #e2b858;
 
-.dark {
-  --background: #000000;
-  --foreground: #ffffff;
-  --line: rgb(255 255 255 / 14%);
-  --card-fade: rgb(0 0 0 / 0.45);
-  --card-hover-glow: rgb(255 255 255 / 0.12);
-  --card-blob-opacity: 1;
-  --brand-3: #2e7d52;
-  --legible-shadow:
-    0 0 2px rgb(0 0 0 / 70%),
-    0 1px 14px rgb(0 0 0 / 85%);
-  --accent-1: #7662f4;
-  --accent-2: #5b7bfb;
-  --accent-4: #bbe7b5;
-  --card: #0a0a0a;
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: var(--accent-1);
-  --primary-foreground: #ffffff;
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: #999999;
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
+  /* Grain kertas — dipakai body & kartu */
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)' opacity='0.05'/%3E%3C/svg%3E");
+
+  /* ---- Semantic tokens → paper ---- */
+  --background: #f3ede0;
+  --foreground: #2a2320;
+  --line: rgb(42 35 32 / 16%);
+
+  --card: #faf9f5;
+  --card-foreground: #2a2320;
+  --popover: #faf9f5;
+  --popover-foreground: #2a2320;
+
+  /* Tombol primary = clay gelap biar teks putih tetap lolos kontras (4.2:1) */
+  --primary: #b35a3c;
+  --primary-foreground: #fff7ee;
+  --secondary: #e3dacc;
+  --secondary-foreground: #4a403a;
+  --muted: #e3dacc;
+  --muted-foreground: #85796d;
+  --accent: #f4d6c8;
+  --accent-foreground: #b35a3c;
+  --destructive: #b5443a;
   --border: var(--line);
-  --input: var(--line);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --input: rgb(42 35 32 / 34%);
+  --ring: #d97757;
+
+  /* Aksen lama dipetakan ke palet paper */
+  --accent-1: #d97757;
+  --accent-2: #d4a27f;
+  --accent-4: #4f7f34;
+  --brand-3: #788c5d;
+
+  /* Treatment permukaan (dulu untuk dark mode) — dinetralisir */
+  --card-fade: #faf9f5;
+  --card-hover-glow: rgb(42 35 32 / 7%);
+  --card-blob-opacity: 0;
+  --legible-shadow: 0 1px 0 rgb(255 255 255 / 55%);
+
+  --chart-1: #d97757;
+  --chart-2: #788c5d;
+  --chart-3: #6a9bcc;
+  --chart-4: #e2b858;
+  --chart-5: #b35a3c;
+  --sidebar: #faf9f5;
+  --sidebar-foreground: #2a2320;
+  --sidebar-primary: #b35a3c;
+  --sidebar-primary-foreground: #fff7ee;
+  --sidebar-accent: #f4d6c8;
+  --sidebar-accent-foreground: #b35a3c;
+  --sidebar-border: rgb(42 35 32 / 16%);
+  --sidebar-ring: #d97757;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
   body {
     @apply bg-background text-foreground;
+    /* Grain kertas halus di seluruh halaman */
+    background-image: var(--paper-grain);
+    background-repeat: repeat;
   }
   h1,
   h2,
-  h3 {
-    font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.02em;
+  h3,
+  h4 {
+    font-family: var(--font-hand);
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+  }
+  /* Fokus khas cityrt: outline clay */
+  :focus-visible {
+    outline: 2.5px solid var(--clay);
+    outline-offset: 3px;
+    border-radius: 8px;
   }
 }
 
-/* Legible glow for headings over dark hero (easternboss .text-legible) */
+/* Legible lift untuk teks di atas kertas */
 @utility text-legible {
   text-shadow: var(--legible-shadow);
 }
@@ -191,27 +226,142 @@
   padding-inline: clamp(16px, 4vw, 40px);
 }
 
-/* easternboss-style eyebrow label */
+/* Label kecil kapital — gaya .eyebrow cityrt */
 @utility eyebrow {
   font-family: var(--font-sans);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
-  color: var(--muted-foreground);
-  font-size: 0.75rem;
-  font-weight: 500;
+  color: var(--mute);
+  font-size: 0.72rem;
+  font-weight: 600;
 }
 
-/* Brand gradient (accent-1 → accent-2 → brand-3) */
+/* Brand fill = clay pekat (bukan gradient ungu lagi) */
 @utility bg-brand {
-  background-image: linear-gradient(
-    110deg,
-    var(--accent-1),
-    var(--accent-2) 58%,
-    var(--brand-3)
+  background-color: var(--clay-d);
+}
+@utility bg-brand-soft {
+  background-color: var(--clay);
+}
+
+/* ---------- Hand-drawn helpers ---------- */
+
+/* Hover springy khas cityrt: lompat + miring */
+.springy {
+  transition:
+    transform 0.16s var(--spring),
+    color 0.15s,
+    background-color 0.15s,
+    border-color 0.15s;
+}
+.springy:hover {
+  transform: translateY(-1.5px) rotate(-1deg);
+}
+.springy:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+/* Garis tangan (squiggle) di bawah teks */
+.squiggle {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='9' viewBox='0 0 300 9' preserveAspectRatio='none'%3E%3Cpath d='M2 5.4C42 2.9 78 6.6 118 4.6S196 3.1 238 5 292 4.2 298 4' fill='none' stroke='%23D97757' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 9px;
+  padding-bottom: 7px;
+}
+.squiggle-ink {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='9' viewBox='0 0 300 9' preserveAspectRatio='none'%3E%3Cpath d='M2 5.4C42 2.9 78 6.6 118 4.6S196 3.1 238 5 292 4.2 298 4' fill='none' stroke='%232A2320' stroke-opacity='.4' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* Isi arsir diagonal (hatch) — dipakai progress bar / aksen */
+.hatch {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    rgb(42 35 32 / 30%) 0 1.2px,
+    transparent 1.2px 3.6px
   );
 }
 
-/* ---------- Animation keyframes (easternboss parity) ---------- */
+/* Tape masking (selotip) di atas kartu/dialog */
+.tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 92px;
+  height: 24px;
+  margin-left: -46px;
+  transform: rotate(-4deg);
+  pointer-events: none;
+  z-index: 3;
+  clip-path: polygon(
+    0 8%, 6% 0, 12% 10%, 18% 1%, 25% 9%, 31% 0, 38% 8%, 44% 2%, 50% 10%,
+    57% 0, 63% 9%, 70% 1%, 76% 8%, 83% 0, 89% 9%, 95% 2%, 100% 7%,
+    100% 93%, 94% 100%, 88% 91%, 81% 99%, 75% 92%, 68% 100%, 62% 91%,
+    55% 98%, 49% 90%, 43% 99%, 36% 92%, 30% 100%, 23% 91%, 17% 99%,
+    10% 92%, 4% 100%, 0 94%
+  );
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgb(255 255 255 / 20%) 0 6px,
+      transparent 6px 13px
+    ),
+    rgb(212 162 127 / 62%);
+  box-shadow: 0 1px 2px rgb(42 35 32 / 12%);
+}
+.tape-clay {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgb(255 255 255 / 22%) 0 6px,
+      transparent 6px 13px
+    ),
+    rgb(217 119 87 / 55%);
+}
+.tape-l {
+  left: 8%;
+  margin-left: 0;
+  transform: rotate(-6deg);
+}
+.tape-r {
+  left: auto;
+  right: 8%;
+  margin-left: 0;
+  transform: rotate(5deg);
+}
+
+/* Border gambar-tangan tanpa SVG (radius tidak simetris) */
+.hand-border {
+  border: 2px solid var(--ink);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+}
+.hand-border-soft {
+  border: 1.6px solid rgb(42 35 32 / 55%);
+  border-radius: 225px 18px 245px 16px / 18px 235px 16px 225px;
+}
+
+/* Radius tidak simetris (kertas sobek) */
+.torn {
+  border-radius: 14px 22px 12px 24px / 22px 12px 24px 14px;
+}
+.torn-sm {
+  border-radius: 9px 14px 8px 15px / 14px 8px 15px 9px;
+}
+
+/* Blob organik di belakang ikon */
+.blob {
+  border-radius: 52% 48% 55% 45% / 50% 58% 42% 50%;
+}
+
+/* Angka tabular gaya cityrt (.sk-num) */
+.num {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  font-weight: 650;
+}
+
+/* ---------- Animation keyframes ---------- */
 @keyframes rise-in {
   0% {
     filter: blur(8px);
@@ -243,6 +393,63 @@
     transform: translate(-50%);
   }
 }
+/* Boil (garis mendidih) — 3 frame digilir, khas animasi gambar tangan */
+@keyframes boil-0 {
+  0%,
+  33.32% {
+    opacity: 1;
+  }
+  33.33%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes boil-1 {
+  0%,
+  33.32% {
+    opacity: 0;
+  }
+  33.33%,
+  66.65% {
+    opacity: 1;
+  }
+  66.66%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes boil-2 {
+  0%,
+  66.65% {
+    opacity: 0;
+  }
+  66.66%,
+  100% {
+    opacity: 1;
+  }
+}
+.boil-0,
+.boil-1,
+.boil-2 {
+  animation: boil-0 0.54s step-end infinite;
+}
+.boil-1 {
+  animation-name: boil-1;
+}
+.boil-2 {
+  animation-name: boil-2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .boil-0,
+  .boil-1,
+  .boil-2 {
+    animation: none;
+  }
+  .boil-1,
+  .boil-2 {
+    opacity: 0;
+  }
+}
 @keyframes step-fill {
   0% {
     transform: scaleX(0);
@@ -251,8 +458,13 @@
 @keyframes step-in {
   0% {
     opacity: 0;
-    filter: blur(6px);
-    transform: translateY(12px);
+    transform: translateY(12px) rotate(-1deg);
+  }
+}
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.5) rotate(-9deg);
   }
 }
 @keyframes load-count {

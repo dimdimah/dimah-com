@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icons";
+import PaperFrame from "@/components/site/paper-frame";
 
 /**
- * Pinned horizontal card stage (easternboss "stage-services"):
- * section is N*110svh tall, inner sticky h-100dvh, the <ol> translates
- * horizontally based on scroll progress through the section.
+ * Pinned horizontal card stage: section N*110svh, inner sticky h-100dvh,
+ * <ol> digeser horizontal sesuai progress scroll.
+ * Skin: kartu kertas bergambar-tangan (cityrt) menggantikan glow ungu.
  */
 export default function ServicesStage({ id, eyebrow, title, lead, items }) {
   const sectionRef = useRef(null);
@@ -37,7 +38,7 @@ export default function ServicesStage({ id, eyebrow, title, lead, items }) {
     <section
       id={id}
       ref={sectionRef}
-      className="relative z-10"
+      className="relative z-10 scroll-mt-20"
       style={{ height: `${items.length * 110}svh` }}
     >
       <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden pb-6 pt-24 lg:pb-8 lg:pt-28">
@@ -45,10 +46,10 @@ export default function ServicesStage({ id, eyebrow, title, lead, items }) {
           <div className="hidden lg:block" />
           <div className="flex min-w-0 flex-col">
             <p className="eyebrow mb-4">{eyebrow}</p>
-            <h2 className="max-w-[18ch] text-[clamp(1.8rem,3.6vw,2.8rem)] leading-[1.08]">
+            <h2 className="max-w-[18ch] text-[clamp(1.8rem,3.6vw,2.8rem)] leading-[1.15]">
               {title}
             </h2>
-            <p className="mt-4 hidden max-w-md text-sm leading-relaxed text-foreground/70 sm:block">
+            <p className="mt-4 hidden max-w-md font-sans text-sm leading-relaxed text-ink2 sm:block">
               {lead}
             </p>
 
@@ -56,9 +57,9 @@ export default function ServicesStage({ id, eyebrow, title, lead, items }) {
 
             <div className="[--card:80vw] sm:[--card:320px] lg:mt-auto">
               <ol
-                className="flex gap-4 transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)]"
+                className="flex gap-5 transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)]"
                 style={{
-                  transform: `translateX(calc(${-index} * (var(--card) + 1rem)))`,
+                  transform: `translateX(calc(${-index} * (var(--card) + 1.25rem)))`,
                 }}
               >
                 {items.map((item, i) => (
@@ -79,13 +80,13 @@ export default function ServicesStage({ id, eyebrow, title, lead, items }) {
 
             {/* Step indicator */}
             <div className="mt-6 flex items-center gap-4">
-              <span className="font-mono text-xs tabular-nums text-muted-foreground">
+              <span className="num text-xs text-mute">
                 {String(activeIndex + 1).padStart(2, "0")} /{" "}
                 {String(items.length).padStart(2, "0")}
               </span>
-              <div className="h-px flex-1 bg-line">
+              <div className="h-2 flex-1 rounded-torn-sm border border-[rgb(42_35_32_/_45%)] bg-paper-2">
                 <div
-                  className="h-px origin-left bg-brand transition-transform duration-700"
+                  className="hatch h-full origin-left rounded-torn-sm bg-clay transition-transform duration-700"
                   style={{
                     transform: `scaleX(${
                       items.length > 1 ? index / (items.length - 1) : 1
@@ -102,60 +103,24 @@ export default function ServicesStage({ id, eyebrow, title, lead, items }) {
 }
 
 function TiltCard({ item, index }) {
-  const ref = useRef(null);
-
-  const onMouseMove = (e) => {
-    const el = ref.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-    el.style.setProperty("--my", `${e.clientY - rect.top}px`);
-  };
-
   return (
-    <div
-      ref={ref}
-      onMouseMove={onMouseMove}
-      className="group relative isolate flex h-[clamp(245px,40dvh,410px)] flex-col overflow-hidden rounded-xl border border-line bg-card p-6 transition-[transform,border-color] duration-500 hover:-translate-y-1 hover:border-foreground/25 sm:p-7"
-      style={{ "--mx": "50%", "--my": "80%" }}
-    >
-      {/* Hover glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-6 -z-10 blur-xl transition-transform duration-700 group-hover:scale-110"
-        style={{
-          backgroundImage:
-            "radial-gradient(60% 55% at 0% 70%, rgb(150 170 120 / .55), transparent 70%), radial-gradient(55% 55% at 45% 105%, rgb(190 120 200 / .6), transparent 70%), radial-gradient(45% 60% at 100% 95%, rgb(187 231 181 / .5), transparent 70%), radial-gradient(40% 50% at 100% 40%, rgb(91 123 251 / .45), transparent 70%)",
-          opacity: "var(--card-blob-opacity)",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,var(--card)_22%,var(--card-fade)_50%,transparent_78%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-        style={{
-          background:
-            "radial-gradient(320px circle at var(--mx) var(--my), var(--card-hover-glow), transparent 60%)",
-        }}
-      />
+    <div className="group springy relative isolate flex h-[clamp(245px,40dvh,410px)] flex-col p-6 sm:p-7">
+      <PaperFrame variant={index % 3} fill="var(--paper)" />
 
       <span className="flex items-start justify-between">
         <Icon
           name={item.icon}
-          className="size-12 text-foreground/70 transition-colors duration-500 group-hover:text-accent-4"
+          className="size-12 text-ink/70 transition-colors duration-500 group-hover:text-clay-d"
         />
-        <span className="font-mono text-xs text-muted-foreground">
+        <span className="num text-xs text-mute">
           {String(index + 1).padStart(2, "0")}
         </span>
       </span>
 
-      <span className="mt-auto block text-2xl font-semibold leading-tight">
+      <span className="mt-auto block font-hand text-2xl font-bold leading-tight">
         {item.title}
       </span>
-      <span className="mt-2 block text-xs leading-relaxed text-foreground/65">
+      <span className="mt-2 block font-sans text-xs leading-relaxed text-ink2">
         {item.description}
       </span>
     </div>
