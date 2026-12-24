@@ -12,6 +12,7 @@
 
 # testing
 /coverage
+/.commandcode
 
 # next.js
 /.next/

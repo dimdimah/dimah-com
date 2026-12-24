@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   profileData,
@@ -12,6 +13,7 @@ import Marquee from "@/components/site/marquee";
 import JourneySteps from "@/components/site/journey-steps";
 import HighlightSlider from "@/components/site/highlight-slider";
 import ContactForm from "@/components/site/contact-form";
+import ExportMenu from "@/components/site/export-menu";
 import PaperFrame from "@/components/site/paper-frame";
 import Btn, { Tag, StatusDot } from "@/components/site/paper-ui";
 
@@ -126,6 +128,7 @@ export default function HomePage() {
                   <Btn href="#proyek" variant="ghost">
                     Lihat Portofolio
                   </Btn>
+                  <ExportMenu direction="up" />
                 </div>
               </div>
 
@@ -251,7 +254,20 @@ export default function HomePage() {
                 <span className="eyebrow">{project.pub_year}</span>
               </div>
 
-              <div className="mt-auto pt-10">
+              {project.image ? (
+                <div className="torn-sm relative mb-6 mt-5 overflow-hidden border border-[rgb(42_35_32_/_28%)] bg-paper-2">
+                  <Image
+                    src={project.image}
+                    alt={project.nameProject}
+                    width={1200}
+                    height={750}
+                    sizes="(min-width: 640px) 50vw, 100vw"
+                    className="h-auto w-full"
+                  />
+                </div>
+              ) : null}
+
+              <div className="mt-auto pt-2">
                 <Tag tone="clay">{project.tags?.[0]}</Tag>
                 <h3 className="mt-4 text-xl leading-snug">{project.nameProject}</h3>
                 <p className="mt-2 font-sans text-xs leading-relaxed text-ink2">

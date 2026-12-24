@@ -2,6 +2,7 @@ import Link from "next/link";
 import { experienceData, skillsData } from "@/data/home";
 import { socialLinks } from "@/data/social";
 import Btn, { Tag } from "@/components/site/paper-ui";
+import ExportMenu from "@/components/site/export-menu";
 import PaperFrame from "@/components/site/paper-frame";
 
 export default function SiteFooter() {
@@ -32,6 +33,7 @@ export default function SiteFooter() {
               <Btn href="/#proyek" variant="ghost">
                 Lihat proyek saya
               </Btn>
+              <ExportMenu />
             </div>
           </div>
         </div>

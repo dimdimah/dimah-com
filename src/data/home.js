@@ -64,6 +64,7 @@ export const experienceData = [
       "Menjaga reliabilitas perangkat keras dan printer operasional di unit layanan medis rumah sakit dengan waktu tanggap cepat.",
     ],
     url: "/experiences/rs-pku-boyolali",
+    image: "/uploads/projects/website-cms-rspku.svg",
   },
   {
     id: "sisurat-singopuran",
@@ -82,6 +83,7 @@ export const experienceData = [
       "Menyelesaikan implementasi sistem layanan digital desa Singopuran yang menjadi studi kasus skripsi dengan predikat Cumlaude.",
     ],
     url: "/experiences/sisurat-singopuran",
+    image: "/uploads/projects/sisurat-singopuran.svg",
   },
   {
     id: "sistem-stok-qr",
@@ -100,6 +102,7 @@ export const experienceData = [
       "Berkontribusi meningkatkan akurasi data stok gudang butik hingga 90% lebih tepat dibandingkan pencatatan manual.",
     ],
     url: "/experiences/sistem-stok-qr",
+    image: "/uploads/projects/sistem-stok-qr.svg",
   },
   {
     id: "harian",
@@ -118,6 +121,7 @@ export const experienceData = [
       "Meraih Juara 1 Kompetisi Nasional CORISINDO 2024 dalam kategori pengembangan produk digital.",
     ],
     url: "/experiences/harian",
+    image: "/uploads/projects/aplikasi-harian.svg",
   },
 ];
 
@@ -189,6 +193,7 @@ export const projectDatas = [
       "PHP GD WebP",
     ],
     url: "/experiences/rs-pku-boyolali",
+    image: "/uploads/projects/website-cms-rspku.svg",
   },
   {
     id: "sisurat-singopuran",
@@ -198,6 +203,7 @@ export const projectDatas = [
     tags: ["web-dev", "frontend", "nextjs"],
     techstack: ["Next.js", "React.js", "Tailwind CSS", "REST API", "Figma"],
     url: "/experiences/sisurat-singopuran",
+    image: "/uploads/projects/sisurat-singopuran.svg",
   },
   {
     id: "sistem-stok-qr",
@@ -207,6 +213,7 @@ export const projectDatas = [
     tags: ["web-dev", "fullstack", "product-management"],
     techstack: ["Next.js", "Express.js", "Node.js", "QR Code Engine", "Tailwind CSS"],
     url: "/experiences/sistem-stok-qr",
+    image: "/uploads/projects/sistem-stok-qr.svg",
   },
   {
     id: "aplikasi-harian",
@@ -216,5 +223,6 @@ export const projectDatas = [
     tags: ["product-management", "ui-ux", "mobile-dev"],
     techstack: ["Figma", "UI/UX", "SDLC Waterfall", "Mobile Prototyping"],
     url: "/experiences/harian",
+    image: "/uploads/projects/aplikasi-harian.svg",
   },
 ];
